@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../styles/console.css";
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #141825;
+  --orb-glow: rgba(138, 99, 255, 0.4);
+  --orb-ring: rgba(138, 99, 255, 0.6);
+  --accent-primary: #8a63ff;
+  --accent-secondary: #6366f1;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --card-bg: rgba(20, 24, 37, 0.6);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --border: 214.3 31.8% 91.4%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #edf1f9;
+  --bg-secondary: #ffffff;
+  --orb-glow: rgba(99, 102, 241, 0.25);
+  --orb-ring: rgba(99, 102, 241, 0.45);
+  --accent-primary: #5b66f6;
+  --accent-secondary: #4f46e5;
+  --text-primary: #101828;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --card-bg: rgba(255, 255, 255, 0.62);
+  --border-subtle: rgba(2, 6, 23, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+code,
+kbd,
+pre {
+  font-family: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes orbPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes orb-listen-halo {
+  0%,
+  100% {
+    transform: scale(0.98);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.42;
+  }
+}
+
+@keyframes orb-think-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-speak-ripple {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-tight-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes orb-interrupt-flash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.orb-listen-halo {
+  animation: orb-listen-halo 1.8s ease-in-out infinite;
+}
+
+.orb-think-shimmer {
+  animation: orb-think-spin 6s linear infinite;
+}
+
+.orb-speak-ripple {
+  animation: orb-speak-ripple 1.2s ease-out infinite;
+}
+
+.orb-tight-pulse {
+  animation: orb-tight-pulse 750ms ease-in-out infinite;
+}
+
+.orb-interrupt-flash {
+  animation: orb-interrupt-flash 380ms ease-out forwards;
+}
+
+/* ── Idle screen animations ── */
+
+@keyframes breath-pill {
+  0%, 100% { opacity: 0.62; }
+  50%       { opacity: 0.82; }
+}
+
+@keyframes wave-ghost {
+  0%, 100% { height: 3px;  opacity: 0.28; }
+  50%       { height: 13px; opacity: 0.54; }
+}
+
+/* Keycap ambient glow pulse (near state) */
+@keyframes keycap-near-glow {
+  0%, 100% { box-shadow: 0 8px 28px rgba(34,211,238,0.16), 0 3px 0 rgba(103,232,249,0.24), inset 0 1px 0 rgba(255,255,255,0.12); }
+  50%       { box-shadow: 0 10px 36px rgba(34,211,238,0.26), 0 3px 0 rgba(103,232,249,0.30), inset 0 1px 0 rgba(255,255,255,0.14); }
+}
+
+.animate-breath-pill {
+  animation: breath-pill 5s ease-in-out infinite;
+}
+
+.animate-wave-ghost {
+  animation: wave-ghost 2s ease-in-out infinite;
+}
+
+.keycap-near {
+  animation: keycap-near-glow 2.4s ease-in-out infinite;
+}

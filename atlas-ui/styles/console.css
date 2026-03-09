@@ -1,0 +1,5 @@
+.console-grid {
+  background-image: linear-gradient(rgba(143, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
